@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Louise & Guillaume · 5 juin 2027</title>
+  <meta name="description" content="Save the date ! Mariage le samedi 5 juin 2027 au Château de Courbeville, Chessy.">
+  <meta name="theme-color" content="#1e3c7a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- "90s" look, on top of style.css -->
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/look-90s.css">
+  <script src="js/look.js"></script>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="logo" href="#scene">L<span>&</span>G</a>
+  <a href="#save-the-date">Save the date</a>
+  <a href="#programme">Programme</a>
+  <a href="#lieu">Le lieu</a>
+  <a href="#rsvp" class="go">Je viens !</a>
+</nav>
+
+<!-- ============ THE SCENE ============ -->
+<header id="scene" class="scene">
+  <div id="viewport" class="viewport" aria-label="Scène de fête animée : cherchez les mariés dans la foule">
+    <div id="world" class="world"></div>
+  </div>
+
+  <!-- Start screen -->
+  <div id="start" class="start">
+    <div class="start-win panel">
+      <p class="start-kicker"><span data-couple>Louise & Guillaume</span> présentent</p>
+      <h1 class="start-title">LE MARIAGE</h1>
+      <p class="start-sub">Samedi 5 juin 2027 · Château de Courbeville · Chessy</p>
+      <div class="loading">
+        <div class="load-bar"><i></i></div>
+        <p class="load-msg">Chargement…</p>
+      </div>
+      <div class="start-menu">
+        <button id="play" class="gbtn big">▶ Jouer</button>
+        <a href="#rsvp" class="gbtn skip-game">J'ai pas le temps pour ces conneries → formulaire</a>
+        <p class="how">But du jeu : retrouve les mariés cachés dans la foule, puis <b>trouve-toi</b>, clique sur toi et choisis <b>« C'est moi ! »</b> pour confirmer ta présence.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goals -->
+  <div id="goals" class="goals panel">
+    <div class="win-title">Objectifs <button class="win-min" aria-label="Réduire">_</button></div>
+    <ul class="goal-list">
+      <li data-goal="bride"><img alt=""> Trouver la mariée</li>
+      <li data-goal="groom"><img alt=""> Trouver le marié</li>
+      <li data-goal="me"><span class="goal-ico">?</span> Te trouver et cliquer « C'est moi ! »</li>
+    </ul>
+    <div class="goal-actions">
+      <button class="hint-btn gbtn small">Indice</button>
+      <a href="#rsvp" class="skip-game skip-link">Pas le temps → formulaire</a>
+    </div>
+  </div>
+
+  <!-- Pie menu -->
+  <div id="pie" class="pie" hidden>
+    <img class="pie-face" alt="">
+    <div class="pie-items"></div>
+  </div>
+
+  <!-- Control panel -->
+  <div id="simPanel" class="sim-panel panel">
+    <div class="sp-portrait"><img class="sp-face" alt=""><span class="sp-plumbob"></span></div>
+    <div class="sp-main">
+      <p class="sp-name">Clique sur un invité</p>
+      <div class="sp-needs"></div>
+    </div>
+    <div class="sp-side">
+      <p class="sp-clock">Sam. 5 juin 2027 · 15:30</p>
+      <div class="sp-speed">
+        <button data-speed="0" aria-label="Pause">❚❚</button>
+        <button data-speed="1" class="on" aria-label="Vitesse normale">▶</button>
+        <button data-speed="2" aria-label="Rapide">▶▶</button>
+        <button data-speed="3" aria-label="Très rapide">▶▶▶</button>
+      </div>
+      <p class="sp-money">§ <b>2 027</b></p>
+    </div>
+  </div>
+
+  <div class="scene-controls">
+    <button id="zoomIn" class="gbtn round" aria-label="Zoomer">+</button>
+    <button id="zoomOut" class="gbtn round" aria-label="Dézoomer">−</button>
+    <button id="zoomReset" class="gbtn round" aria-label="Recentrer">⌂</button>
+  </div>
+</header>
+
+<div class="marquees" aria-hidden="true">
+  <div class="marquee m1"><div>✦ ON SE MARIE ✦ 5 JUIN 2027 ✦ CHÂTEAU DE COURBEVILLE ✦ ON SE MARIE ✦ 5 JUIN 2027 ✦ CHÂTEAU DE COURBEVILLE ✦ ON SE MARIE ✦ 5 JUIN 2027 ✦ CHÂTEAU DE COURBEVILLE ✦&nbsp;</div></div>
+  <div class="marquee m2"><div>♥ DANSE ♥ AMOUR ♥ CONFETTIS ♥ FROMAGE ♥ BULLES ♥ DANSE ♥ AMOUR ♥ CONFETTIS ♥ FROMAGE ♥ BULLES ♥ DANSE ♥ AMOUR ♥ CONFETTIS ♥ FROMAGE ♥ BULLES ♥&nbsp;</div></div>
+</div>
+
+<main>
+  <!-- ============ SAVE THE DATE ============ -->
+  <section id="save-the-date" class="card panel" data-win="save_the_date.sav">
+    <span class="sticker" style="--sc:#ff3b6b">Notez-le !</span>
+    <h2 class="wavy">Save the date</h2>
+    <p class="lead"><span data-couple>Louise & Guillaume</span> se disent <b>OUI</b> le</p>
+    <p class="mega pop-on-click">Samedi 5 juin 2027</p>
+    <p class="lead">au Château de Courbeville, à Chessy (Rhône).</p>
+
+    <div id="countdown" class="countdown" aria-live="off">
+      <div><b data-k="j">--</b><span>jours</span></div>
+      <div><b data-k="h">--</b><span>heures</span></div>
+      <div><b data-k="m">--</b><span>minutes</span></div>
+      <div><b data-k="s">--</b><span>secondes</span></div>
+    </div>
+
+    <div class="btn-row">
+      <a id="gcal" class="btn" style="--c:#00c2ff" target="_blank" rel="noopener">📅 Google Agenda</a>
+      <button id="ics" class="btn" style="--c:#ff4fd8">🗓️ Apple / Outlook (.ics)</button>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMME ============ -->
+  <section id="programme" class="card panel" data-win="programme.txt">
+    <span class="sticker" style="--sc:#7cff4f">Provisoire !</span>
+    <h2 class="wavy">Le programme</h2>
+    <p class="lead">Samedi 5 juin 2027, dans les grandes lignes (on affinera, promis).</p>
+    <label class="secret-toggle">
+      <input type="checkbox" id="secretToggle">
+      <span class="switch" aria-hidden="true"></span>
+      Je suis témoin, famille ou aide de camp
+    </label>
+    <ol class="timeline">
+      <li class="secret" style="--c:#7fd3ff"><time>11h</time><span class="emo">🏛️</span><div><h3>Mariage à la mairie</h3><p>Le moment officiel, avec signatures et tampons.</p></div></li>
+      <li class="secret" style="--c:#7fd3ff"><time>12h</time><span class="emo">🥖</span><div><h3>Déjeuner en ville</h3><p>Pour reprendre des forces avant la fête.</p></div></li>
+      <li><time>15h30</time><span class="emo">🚗</span><div><h3>Tout le monde arrive au domaine</h3><p>On se gare, on se retrouve, on s'embrasse.</p></div></li>
+      <li><time>15h30 → 17h30</time><span class="emo">🎪</span><div><h3>Fête du village</h3><p>Ambiance fête de village dans le parc.</p></div></li>
+      <li><time>17h30 → 19h</time><span class="emo">🪗</span><div><h3>Bal folk</h3><p>Chaussures confortables recommandées.</p></div></li>
+      <li><time>19h → 22h</time><span class="emo">🍽️</span><div><h3>Dîner</h3><p>À table !</p></div></li>
+      <li><time>22h → 6h</time><span class="emo">🪩</span><div><h3>La boum</h3><p>La piste est à vous jusqu'au petit matin.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- ============ LIEU ============ -->
+  <section id="lieu" class="card panel" data-win="le_lieu.map">
+    <span class="sticker" style="--sc:#00c2ff">C'est ici !</span>
+    <h2 class="wavy">Le lieu</h2>
+    <p class="lead"><b>Château de Courbeville</b><br>393 chemin de Courbeville, 69380 Chessy (Rhône)<br>
+      Au cœur du Beaujolais des Pierres Dorées, à une trentaine de kilomètres au nord-ouest de Lyon.</p>
+
+    <div class="venue-grid">
+      <div class="info-cards">
+        <article class="info" style="--c:#ffe600">
+          <h3>🚗 En voiture</h3>
+          <p>Environ 35 min depuis Lyon. Parking sur place.</p>
+          <p class="links">
+            <a href="https://www.google.com/maps/search/?api=1&query=Ch%C3%A2teau%20de%20Courbeville%2C%20393%20chemin%20de%20Courbeville%2C%2069380%20Chessy" target="_blank" rel="noopener">Google Maps</a>
+            <a href="https://waze.com/ul?q=Ch%C3%A2teau%20de%20Courbeville%20Chessy&navigate=yes" target="_blank" rel="noopener">Waze</a>
+          </p>
+        </article>
+        <article class="info" style="--c:#7cff4f">
+          <h3>🚆 En train</h3>
+          <p>Gare TGV : Lyon Part-Dieu. Puis TER vers Lozanne, et quelques minutes de voiture jusqu'au château.</p>
+          <p class="warn">⚠️ Il y a peu de trains : vérifie bien les horaires avant de compter dessus.</p>
+        </article>
+        <article class="info">
+          <h3>🚕 VTC / Taxi</h3>
+          <p>Compte environ 40 € pour rentrer sur Lyon. Pense à réserver à l'avance pour le retour de nuit.</p>
+        </article>
+      </div>
+      <div class="map">
+        <iframe title="Carte du Château de Courbeville" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Ch%C3%A2teau%20de%20Courbeville%2C%20Chessy&z=13&output=embed"></iframe>
+      </div>
+    </div>
+
+    <article class="sleep">
+      <span class="sticker" style="--sc:#b84dff">Dodo !</span>
+      <h3>🛏️ Où dormir ?</h3>
+      <p>Des chambres (de 2 à 4 lits) peuvent être réservées à la <b>MFR de Chessy</b>, à quelques minutes à pied du château :
+        68 avenue de la Gare, 69380 Chessy.</p>
+      <a class="btn" style="--c:#ffe600" href="https://www.mfr-chessy.fr/pages/location-des-salles" target="_blank" rel="noopener">Voir la MFR de Chessy →</a>
+    </article>
+  </section>
+
+  <!-- ============ RSVP ============ -->
+  <section id="rsvp" class="card panel" data-win="presence.form">
+    <span class="sticker" style="--sc:#ffb800">Répondez !</span>
+    <h2 class="wavy">Tu viens ?</h2>
+    <p class="lead">Dis-nous si tu seras là, et ce que tu manges (ou pas). Tu peux aussi répondre en jouant : trouve-toi dans la foule, là-haut ! 🔍</p>
+
+    <div id="rsvpHome"><div id="rsvpBox">
+    <form id="rsvpForm" class="rsvp" novalidate>
+      <input type="hidden" name="avatar" value="">
+      <div class="kids-note">
+        <p><b>👶 Une soirée entre grands</b></p>
+        <p>On a choisi de faire cette fête sans enfants, pour que tout le monde puisse en profiter jusqu'au bout de la nuit. Tout petit bébé, ou impossible de faire autrement ? Contactez-nous, on s'arrangera.</p>
+      </div>
+      <label class="field">Prénom et nom *
+        <input name="nom" required autocomplete="name" placeholder="Camille Dupont">
+      </label>
+      <label class="field">Email
+        <input name="email" type="email" autocomplete="email" placeholder="camille@exemple.fr">
+      </label>
+
+      <fieldset class="choice">
+        <legend>Tu seras là ? *</legend>
+        <label class="pill" style="--c:#7cff4f"><input type="radio" name="presence" value="oui" required checked> Oui, je viens danser ! 💃</label>
+        <label class="pill" style="--c:#ff3b6b"><input type="radio" name="presence" value="non"> Non, snif… 😢</label>
+      </fieldset>
+
+      <div class="if-yes">
+        <div class="plus-one" hidden>
+          <p class="plus-note">💌 Bonne nouvelle : tu peux venir accompagné·e !</p>
+          <label class="field">Tu viens…
+            <select name="nb">
+              <option value="1">Seul·e</option>
+              <option value="2" selected>À deux</option>
+            </select>
+          </label>
+          <label class="field">Prénom et nom de ton +1
+            <input name="accompagnants" placeholder="Dominique Dupont">
+          </label>
+        </div>
+
+        <fieldset class="choice">
+          <legend>Régime alimentaire</legend>
+          <label class="chip"><input type="checkbox" name="regime" value="aucun"> Je mange de tout</label>
+          <label class="chip"><input type="checkbox" name="regime" value="vegetarien"> Végétarien 🥕</label>
+          <label class="chip"><input type="checkbox" name="regime" value="sans-porc"> Sans porc 🐷</label>
+        </fieldset>
+        <label class="field">Allergies ou précisions
+          <input name="allergies" placeholder="Ex. : allergie aux fruits à coque">
+        </label>
+      </div>
+
+      <label class="field">Un petit mot pour les mariés ?
+        <textarea name="message" rows="3" placeholder="Mots doux, demandes de chansons, menaces de karaoké…"></textarea>
+      </label>
+
+      <p class="form-error" hidden>Oups, ça n'a pas marché. Réessaie dans un instant ?</p>
+      <button type="submit" class="btn submit">Envoyer ma réponse 🚀</button>
+    </form>
+
+    <div id="rsvpDone" class="rsvp-done" hidden>
+      <p class="done-title"></p>
+      <p>Ta réponse est bien enregistrée. Tu peux la modifier en renvoyant le formulaire.</p>
+      <button class="btn again" style="--c:#00c2ff">Envoyer une autre réponse</button>
+    </div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Fait avec ❤️ et beaucoup trop de pixels · <span data-couple>Louise & Guillaume</span> · 05.06.2027</p>
+  <p class="tiny">Psst : il y a 12 trésors cachés dans le jeu du haut. 🗝️</p>
+</footer>
+
+<dialog id="rsvpDialog" class="gdialog panel">
+  <div class="win-title">Confirmer ta présence <button class="dlg-close win-min" aria-label="Fermer">✕</button></div>
+  <div class="dlg-body">
+    <div class="dlg-hello"><img class="dlg-face" alt=""><p><b>Te voilà !</b> Dis-nous si tu viens, et ce que tu manges.</p></div>
+    <div class="dlg-slot"></div>
+  </div>
+</dialog>
+
+<div id="hud" class="hud">
+  <button class="hud-btn" aria-label="Trésors trouvés">🗝️ <span class="hud-count">0/12</span></button>
+  <div class="hud-panel" hidden>
+    <h3>Trésors cachés</h3>
+    <ul class="hud-list"></ul>
+    <div class="hud-actions"><button class="hud-mute"></button><button class="hud-reset">Réinitialiser</button></div>
+  </div>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

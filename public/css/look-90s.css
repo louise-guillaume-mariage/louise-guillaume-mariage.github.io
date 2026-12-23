@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Optional "90s" look: dreamy photo-studio clouds, WordArt titles, tie-dye
+   and silver lamé, Brocoli stickers. Only active with html.look-90s
+   (see js/look.js). Delete this file to drop it.
+   ========================================================================== */
+.look-90s {
+  --ink: #27304f;
+  --wa: #a94be0;           /* WordArt purple */
+  --wa-dark: #5b1f8a;
+  --lilac: #e3eef8;
+  --rose: #f6b6d8;
+  --cloud: #cfe6f6;
+  --panel-hi: #ffffff;
+  --panel-lo: #e8f1fa;
+  --cream: var(--ink);
+  --paper: #ffffff;
+  --gold: #3a78b5;          /* small headings & highlights: sky blue */
+  --hl: #3a78b5;
+  --lime: #2fc4a2;
+  --lime-dark: #1d8f77;
+  --pink: #ec6fae;
+  --sky: #7fbfe8;
+  --font-title: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --font-body: "Trebuchet MS", Verdana, sans-serif;
+  --silver: linear-gradient(160deg, #ffffff 0%, #d4d6e0 30%, #fbfbfd 48%, #b9bccb 70%, #eef0f5 100%);
+  --tiedye: radial-gradient(circle at 18% 40%, rgba(255,255,255,.95) 0 6%, transparent 18%),
+            radial-gradient(circle at 70% 70%, rgba(255,255,255,.85) 0 5%, transparent 16%),
+            repeating-conic-gradient(from 10deg at 40% 55%, #8cc4ea 0 14deg, #fff 14deg 28deg, #f5b9d9 28deg 42deg, #dcecf8 42deg 52deg);
+  --wordart-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--wa-dark), -10px -12px 8px rgba(70,50,90,.28);
+}
+
+/* ---------- page background: studio clouds ---------- */
+.look-90s body {
+  font-size: 18px; letter-spacing: 0;
+  background: linear-gradient(180deg, #8fb5d3 0%, #b9d4e8 30%, #d9e6f2 55%, #ecd2e5 75%, #9cc3dc 100%) fixed;
+}
+.look-90s body::before { /* big soft clouds, like the save-the-date card */
+  content: ""; position: fixed; inset: -4%; z-index: -1; pointer-events: none;
+  background: url("../assets/clouds-90s.svg") center / cover no-repeat;
+}
+
+/* ---------- WordArt ---------- */
+.look-90s .card h2 {
+  font-family: var(--font-title); font-weight: 400; text-transform: uppercase; letter-spacing: 1px;
+  font-size: clamp(34px, 6.5vw, 60px); line-height: 1.05; color: var(--wa); text-shadow: var(--wordart-shadow);
+  transform: rotate(-2deg); transform-origin: left center;
+}
+.look-90s .card h2::before { display: none; }
+.look-90s .wavy span:hover { color: var(--pink); }
+.look-90s .mega, .look-90s .start-title {
+  font-family: var(--font-title); font-weight: 400; text-transform: uppercase; letter-spacing: 1px;
+  background: linear-gradient(90deg, #ec6fae, #a94be0 45%, #5aa7e6); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(2px 2px 0 #fff) drop-shadow(3px 3px 0 var(--wa-dark));
+}
+.look-90s .mega { font-size: clamp(34px, 7vw, 68px); transform: rotate(-3deg); display: inline-block; }
+.look-90s .start-title { font-size: clamp(44px, 10vw, 84px); line-height: 1; margin: 10px 0 12px; }
+.look-90s .lead b, .look-90s .how b, .look-90s .toast b, .look-90s .dlg-hello b { color: #d9559a; }
+
+/* ---------- panels & windows ---------- */
+.look-90s .panel, .look-90s .hud-panel, .look-90s .toast {
+  background: linear-gradient(#ffffffe8, #eef5fce8); color: var(--ink);
+  border: 2px solid #fff; border-radius: 22px;
+  box-shadow: 0 0 0 3px #a9cde8, 0 14px 34px rgba(40,70,110,.28);
+}
+.look-90s main .card { background: linear-gradient(#ffffffd9, #f3f8fdb8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.look-90s .win-title, .look-90s .card::before {
+  background: var(--tiedye); border: 0; border-bottom: 2px solid #fff; border-radius: 20px 20px 0 0;
+  font-family: var(--font-title); font-size: 17px; letter-spacing: 1px; color: #fff; text-shadow: 0 0 6px #3d5f8f, 1px 1px 0 #3d5f8f;
+}
+.look-90s .win-title { margin: 0; }
+.look-90s .card::before { margin-top: 0; }
+.look-90s .card::after, .look-90s .win-min { background: var(--silver); border: 1px solid #a7a9b8; color: #3d5f8f; }
+
+/* ---------- buttons ---------- */
+.look-90s .gbtn, .look-90s .btn, .look-90s .topnav a, .look-90s .pie-item, .look-90s .sp-speed button, .look-90s .hud-btn, .look-90s .pill, .look-90s .chip {
+  background: var(--silver); color: var(--ink); text-shadow: none; font-weight: 700;
+  border: 2px solid #fff; box-shadow: 0 0 0 2px #b3cce2, 0 4px 10px rgba(40,70,110,.25);
+}
+.look-90s .gbtn.big, .look-90s .submit, .look-90s .topnav .go, .look-90s .pie-item.main,
+.look-90s .pill:has(input:checked), .look-90s .chip:has(input:checked), .look-90s .sp-speed button.on {
+  background: linear-gradient(135deg, #f7a1cf, #ec6fae 55%, #d9559a); color: #fff; text-shadow: 1px 1px 0 #3d5f8f;
+}
+.look-90s .pill:has(input[value="non"]:checked) { background: linear-gradient(135deg, #9cc9ee, #5f9bd3); }
+.look-90s .gbtn.big, .look-90s .submit { font-family: var(--font-title); font-weight: 400; letter-spacing: 1px; font-size: 24px; }
+.look-90s .start-menu .skip-game { background: linear-gradient(135deg, #ffd1ea, #ec6fae); color: #fff; text-shadow: 1px 1px 0 #3d5f8f; }
+.look-90s .hud-btn { font-family: var(--font-title); font-size: 17px; font-weight: 400; }
+.look-90s .gbtn { font-size: 18px; }
+
+/* ---------- nav ---------- */
+.look-90s .topnav { background: rgba(255,255,255,.75); border: 2px solid #fff; box-shadow: 0 0 0 3px #a9cde8, 0 8px 20px rgba(40,70,110,.25); }
+.look-90s .topnav a { font-size: 16px; box-shadow: none; border-color: #fff; }
+.look-90s .topnav .logo { font-family: var(--font-title); font-size: 18px; font-weight: 400; background: none; border: 0; color: var(--wa); }
+.look-90s .topnav .logo span { color: var(--pink); }
+
+/* ---------- scene ---------- */
+.look-90s #skyTop { stop-color: #a9d3f0; }
+.look-90s #skyBottom { stop-color: #f7d6ec; }
+.look-90s .scene { border-bottom: 0; }
+.look-90s .scene::after { /* soft cloudy frame, like a studio backdrop */
+  content: ""; position: absolute; inset: 0; z-index: 15; pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 30% at 0% 0%, rgba(255,255,255,.85), transparent 70%),
+    radial-gradient(ellipse 35% 28% at 100% 0%, rgba(246,182,216,.75), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 0% 100%, rgba(207,230,246,.85), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 100% 100%, rgba(255,255,255,.8), transparent 70%),
+    linear-gradient(rgba(255,228,248,.14), rgba(200,226,255,.14));
+}
+.look-90s .start { background: radial-gradient(circle at 50% 40%, rgba(255,255,255,.35), rgba(120,170,220,.45)); }
+.look-90s .start-win { position: relative; }
+.look-90s .start-kicker { color: var(--hl); font-weight: 700; }
+.look-90s .load-bar { background: var(--silver); border: 2px solid #fff; box-shadow: 0 0 0 2px #b3cce2; }
+.look-90s .load-bar i { background: repeating-linear-gradient(90deg, #7fb8e3 0 16px, #f39ac9 16px 22px); }
+.look-90s .goal-list img, .look-90s .goal-ico, .look-90s .sp-portrait, .look-90s .need i { background: var(--lilac); border-color: #fff; }
+.look-90s .goal-list li.ok { text-decoration-color: var(--hl); }
+.look-90s .sp-name { font-family: var(--font-title); font-size: 18px; font-weight: 400; color: var(--hl); text-shadow: 1px 1px 0 #fff; }
+.look-90s .sp-clock { font-family: var(--font-title); font-size: 15px; font-weight: 400; }
+.look-90s .sp-money { font-family: var(--font-title); font-size: 20px; font-weight: 400; color: var(--hl); text-shadow: 1px 1px 0 #fff; }
+.look-90s .need { font-size: 14px; }
+.look-90s .pie-face { border-color: #fff; box-shadow: 0 0 0 4px #ec6fae, 0 6px 14px rgba(0,0,0,.3); }
+.look-90s .bubble { border-color: var(--hl); box-shadow: 3px 3px 0 var(--hl); font-size: 16px; }
+.look-90s .gdialog::backdrop { background: rgba(120,170,220,.4); }
+
+/* ---------- marquees ---------- */
+.look-90s .marquee { font-family: var(--font-title); font-size: 24px; border-block: 2px solid #fff; padding: 6px 0; letter-spacing: 2px; }
+.look-90s .m1 { background: var(--tiedye); color: #fff; text-shadow: 0 0 6px #3d5f8f, 2px 2px 0 #3d5f8f; }
+.look-90s .m2 { background: var(--silver); color: var(--hl); }
+
+/* ---------- section content ---------- */
+.look-90s .sticker {
+  font-family: var(--font-title); font-size: 17px; font-weight: 400; letter-spacing: 1px; color: #fff; text-shadow: 1px 1px 0 #3d5f8f;
+  background: linear-gradient(135deg, #f7a1cf, #ec6fae); border: 2px solid #fff; border-radius: 999px; box-shadow: 0 0 0 2px #a9cde8, 0 6px 14px rgba(40,70,110,.3);
+}
+.look-90s .countdown div { background: var(--silver); border: 2px solid #fff; box-shadow: 0 0 0 2px #a9cde8; }
+.look-90s .countdown b { font-family: var(--font-title); font-weight: 400; color: var(--hl); text-shadow: 2px 2px 0 #fff, 3px 3px 0 #2d5a8a; }
+.look-90s .countdown span { font-size: 14px; font-weight: 700; color: #3d5f8f; }
+.look-90s .today { font-family: var(--font-title); color: var(--hl); }
+.look-90s .timeline::before { background: repeating-linear-gradient(#ec6fae 0 10px, transparent 10px 18px); }
+.look-90s .timeline time { font-family: var(--font-title); font-size: 20px; font-weight: 400; color: var(--hl); text-shadow: 1px 1px 0 #fff, 2px 2px 0 #3d5f8f; }
+.look-90s .timeline .emo { background: var(--silver); border: 2px solid #fff; box-shadow: 0 0 0 2px #a9cde8; border-radius: 50%; }
+.look-90s .timeline li > div, .look-90s .info, .look-90s .kids-note, .look-90s .rsvp-done {
+  background: #fff; color: var(--ink); border: 2px solid #fff; box-shadow: 0 0 0 2px #d3e4f2, 0 8px 18px rgba(40,70,110,.15); border-radius: 16px;
+}
+.look-90s .timeline .secret > div { background: #eef6fd; }
+.look-90s .timeline h3, .look-90s .info h3, .look-90s .sleep h3, .look-90s .kids-note b, .look-90s .done-title, .look-90s .hud-panel h3 {
+  font-family: var(--font-title); font-weight: 400; letter-spacing: .5px; font-size: 20px; color: var(--hl);
+}
+.look-90s .secret-toggle { color: var(--ink); font-weight: 700; font-size: 18px; }
+.look-90s .switch { background: var(--lilac); border-color: #fff; box-shadow: 0 0 0 2px #a9cde8; }
+.look-90s .secret-toggle input:checked + .switch { background: linear-gradient(135deg, #f7a1cf, #ec6fae); }
+.look-90s .info .warn { background: #fff4c2; border-color: #f0d36b; }
+.look-90s .map { border: 2px solid #fff; box-shadow: 0 0 0 3px #a9cde8; border-radius: 18px; }
+.look-90s .sleep { background: var(--tiedye); border: 2px solid #fff; box-shadow: 0 0 0 3px #a9cde8; border-radius: 18px; }
+.look-90s .sleep h3, .look-90s .sleep p { background: rgba(255,255,255,.88); border-radius: 12px; padding: 8px 12px; }
+.look-90s .sleep h3 { display: inline-block; }
+
+/* ---------- form ---------- */
+.look-90s .field input, .look-90s .field select, .look-90s .field textarea {
+  background: #fff; border: 2px solid #bcd6ea; border-radius: 14px; box-shadow: inset 0 2px 4px rgba(40,70,110,.08);
+}
+.look-90s .field input:focus, .look-90s .field select:focus, .look-90s .field textarea:focus { box-shadow: 0 0 0 3px #cfe6f8; border-color: var(--hl); }
+.look-90s .if-yes { background: rgba(255,255,255,.55); border: 2px dashed #a9cde8; }
+.look-90s .plus-one { background: #fdf0fa; border: 2px solid #ec6fae; }
+.look-90s .plus-note { color: #d43b93; text-shadow: none; font-weight: 700; font-size: 19px; }
+.look-90s .form-error { background: #ec6fae; border-color: #fff; }
+
+/* ---------- footer ---------- */
+.look-90s .footer { background: var(--tiedye); color: #fff; border-top: 0; text-shadow: 0 0 6px #3d5f8f, 1px 1px 0 #3d5f8f; }
+
+/* ---------- Brocoli stickers ---------- */
+.y2k-dog { display: none; }
+.look-90s .y2k-dog {
+  display: block; position: absolute; z-index: 3; width: 120px; height: auto; pointer-events: none;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 10px rgba(61,26,94,.3));
+  animation: y2kfloat 3.2s ease-in-out infinite alternate;
+}
+.look-90s .y2k-dog.l { left: -38px; top: 30px; --r: -10deg; }
+.look-90s .y2k-dog.r { right: -38px; top: 30px; --r: 10deg; scale: -1 1; }
+.look-90s #save-the-date .y2k-dog { top: auto; bottom: -30px; }
+.look-90s #rsvp .y2k-dog { top: auto; bottom: 40px; }
+.look-90s .start-win .y2k-dog { width: 96px; top: -40px; }
+@keyframes y2kfloat { from { transform: rotate(var(--r)) translateY(0); } to { transform: rotate(calc(var(--r) * -.4)) translateY(-8px); } }
+
+@media (max-width: 760px) {
+  .look-90s body { font-size: 17px; }
+  .look-90s .y2k-dog { width: 72px; }
+  .look-90s .y2k-dog.l { left: -12px; } .look-90s .y2k-dog.r { right: -12px; }
+  .look-90s .timeline time { font-size: 15px; }
+  .look-90s .marquee { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .look-90s .y2k-dog { animation: none; } }
