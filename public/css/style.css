@@ -557,13 +557,10 @@ main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 60px; display: grid
   .topnav a { font-size: 16px; padding: 4px 9px; }
   .goals { top: 62px; left: 8px; width: min(250px, calc(100vw - 16px)); }
   .goal-list { font-size: 17px; }
-  .sim-panel { left: 8px; bottom: 8px; width: calc(100% - 16px); grid-template-columns: auto 1fr; gap: 10px; padding: 8px 10px; }
-  .sp-portrait { width: 52px; height: 52px; }
-  .sp-needs { display: none; }
-  .sp-side { justify-items: start; grid-column: 2; grid-row: 1; margin-top: 22px; display: flex; gap: 8px; align-items: center; }
-  .sp-clock { display: none; }
-  .scene-controls { bottom: 96px; right: 8px; }
-  .hud { bottom: 96px; right: 62px; }
+  /* the sim panel is optional: hidden on phones so it doesn't cover the bottom of the map */
+  .sim-panel { display: none; }
+  .scene-controls { bottom: 16px; right: 8px; }
+  .hud { bottom: 16px; right: 62px; }
   .pie-item { font-size: 17px; padding: 5px 10px; }
   .venue-grid { grid-template-columns: 1fr; }
   .countdown { grid-template-columns: repeat(2, 1fr); }
