@@ -45,11 +45,9 @@ A server is needed because ES modules don't load from `file://`, so double-click
 | `public/assets/faces/` | `couple-*.jpg` (the two to find) and `g*.jpg` (one per guest) |
 | `scripts/extract-faces.swift` | Regenerates face crops from a photo folder (macOS Vision) |
 
-## Optional "90s" look
+## Look
 
-A second look (dreamy clouds, WordArt titles, Brocoli stickers) sits on top of the default one. Switch with the 🎨 button under the zoom buttons, or with `?look=90s` / `?look=classic` (remembered in localStorage). Default is `classic`.
-
-It lives in `public/js/look.js`, `public/css/look-90s.css`, `public/assets/brocoli-sticker.png` and `public/assets/clouds-90s.svg`. To drop it, delete those four files, the 4 lines under `<!-- optional "90s" look -->` in `index.html`, and the `lookSwitch` button.
+The site uses a "90s" look (dreamy clouds, WordArt titles, Brocoli stickers). `public/css/style.css` holds the base styles and `public/css/look-90s.css` draws the 90s look on top of it; `public/js/look.js` turns it on and adds the stickers.
 
 ## Regenerate the guest faces
 
