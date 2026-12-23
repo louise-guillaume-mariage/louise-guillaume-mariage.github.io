@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+  <!-- soft studio-backdrop clouds for the optional "90s" look -->
+  <filter id="c" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0022" numOctaves="5" seed="11" stitchTiles="stitch" result="n"/>
+    <!-- soft outer puffs: blue-grey -->
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .72  0 0 0 0 .78  0 0 0 0 .86  2.2 0 0 0 -.82" result="puff"/>
+    <!-- shadow under the dense part -->
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .58  0 0 0 0 .64  0 0 0 0 .76  3 0 0 0 -1.25" result="core0"/>
+    <feOffset in="core0" dx="14" dy="22" result="sh0"/>
+    <feGaussianBlur in="sh0" stdDeviation="12" result="sh"/>
+    <!-- bright cores, lit from the top-left -->
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1.3" result="core"/>
+    <feOffset in="core" dx="-6" dy="-10" result="coreUp"/>
+    <feGaussianBlur in="coreUp" stdDeviation="3" result="hi"/>
+    <feMerge><feMergeNode in="puff"/><feMergeNode in="sh"/><feMergeNode in="hi"/></feMerge>
+  </filter>
+  <rect width="1400" height="1400" filter="url(#c)"/>
+</svg>
