@@ -85,7 +85,8 @@ export function initScene() {
     const r = viewport.getBoundingClientRect();
     return { x: (clientX - r.left - view.x) / view.s, y: (clientY - r.top - view.y) / view.s };
   };
-  const reset = () => { view.s = Math.max(minScale(), innerWidth < 700 ? 0.5 : 0.72); centerOn(1450, 900); };
+  // On phones, start fully zoomed out (whole height visible, sky to cake) so the top of the map is reachable.
+  const reset = () => { view.s = innerWidth < 700 ? minScale() : Math.max(minScale(), 0.72); centerOn(1450, 900); };
   reset();
   addEventListener("resize", apply);
 
