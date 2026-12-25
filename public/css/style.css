@@ -383,6 +383,10 @@ button { font: inherit; cursor: pointer; }
 .sp-speed { display: flex; gap: 3px; }
 .sp-speed button { border: 2px solid var(--ink); border-radius: 6px; padding: 3px 6px; font-size: 11px; letter-spacing: -2px; background: linear-gradient(#8fd8ff, #2b7fd9); color: #fff; }
 .sp-speed button.on { background: linear-gradient(#b6ff8f, var(--lime-dark)); }
+.sp-min { position: absolute; top: -12px; right: -10px; z-index: 1; }
+.sim-panel.min { width: auto; padding: 0; background: none; border: 0; box-shadow: none; }
+.sim-panel.min > :not(.sp-min) { display: none; }
+.sim-panel.min .sp-min { position: static; width: 44px; height: 34px; font-size: 14px; }
 .sp-money { margin: 0; font-family: var(--font-title); font-size: 13px; color: var(--lime); text-shadow: 2px 2px 0 var(--ink); }
 
 .scene-controls { position: absolute; z-index: 20; right: 16px; bottom: 90px; display: flex; flex-direction: column; gap: 8px; }
