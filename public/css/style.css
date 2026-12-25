@@ -489,6 +489,9 @@ main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 60px; display: grid
   border: 3px solid var(--ink); border-radius: 10px; box-shadow: inset 2px 2px 0 rgba(0,0,0,.15); outline: none;
 }
 .field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 3px var(--lime); }
+/* let the form shrink to narrow screens / big phone fonts (inputs and fieldsets don't by default) */
+.rsvp > *, .if-yes > *, .choice, .field { min-width: 0; }
+.field input, .field select, .field textarea { width: 100%; min-width: 0; }
 .choice { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .choice legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
 .pill, .chip {
@@ -517,7 +520,7 @@ main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 60px; display: grid
 .plus-note { margin: 0; font-size: 22px; color: var(--lime); text-shadow: 1px 1px 0 var(--ink); }
 
 /* in-game RSVP dialog */
-.gdialog { width: min(720px, 94vw); max-height: 92vh; padding: 0; overflow: auto; }
+.gdialog { width: min(720px, 94vw); max-height: 92vh; max-height: 92dvh; padding: 0; overflow: auto; }
 .gdialog::backdrop { background: rgba(8,10,30,.7); }
 .dlg-body { padding: 16px clamp(16px, 4vw, 30px) 26px; }
 .dlg-hello { display: flex; align-items: center; gap: 14px; }
