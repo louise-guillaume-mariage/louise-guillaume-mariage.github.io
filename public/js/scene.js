@@ -162,6 +162,14 @@ export function initScene() {
   const spNeeds = panel.querySelector(".sp-needs");
   const spClock = panel.querySelector(".sp-clock");
   const spMoney = panel.querySelector(".sp-money b");
+  // fold the panel away so it doesn't cover the bottom of the map (the ceremony)
+  const spMin = panel.querySelector(".sp-min");
+  spMin.onclick = () => {
+    const min = panel.classList.toggle("min");
+    spMin.textContent = min ? "▴" : "_";
+    spMin.setAttribute("aria-expanded", String(!min));
+    spMin.setAttribute("aria-label", min ? "Ouvrir le panneau" : "Réduire le panneau");
+  };
   spNeeds.innerHTML = NEEDS.map((n) => `<div class="need" data-need="${n.id}"><span>${n.label}</span><i><b></b></i></div>`).join("");
   const needBars = Object.fromEntries(NEEDS.map((n) => [n.id, spNeeds.querySelector(`[data-need="${n.id}"] b`)]));
   const paintNeeds = () => {
