@@ -568,6 +568,8 @@ main { max-width: 1040px; margin: 0 auto; padding: 20px 18px 60px; display: grid
   .sim-panel { display: none; }
   .scene-controls { bottom: 16px; right: 8px; }
   .hud { bottom: 16px; right: 62px; }
+  /* the HUD sits 62px from the right edge here, so the treasure list must leave room on the left too */
+  .hud-panel { width: min(330px, calc(100vw - 62px - 12px)); }
   .pie-item { font-size: 17px; padding: 5px 10px; }
   .venue-grid { grid-template-columns: 1fr; }
   .countdown { grid-template-columns: repeat(2, 1fr); }
